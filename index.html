@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky High Stats ✈️ | Mean, Median, Mode & Range</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #d6eaf8;
+    --cloud: #f0f6ff;
+    --sun: #ffe9a0;
+    --peach: #fddcb5;
+    --mint: #c8f0e0;
+    --lavender: #e4dcf8;
+    --rose: #fddde6;
+    --blue-mid: #aacfed;
+    --teal: #9de3d0;
+    --text: #3a3560;
+    --accent1: #7b9fd4;
+    --accent2: #f5a88b;
+    --accent3: #83cbb3;
+    --accent4: #b99de8;
+    --shadow: rgba(90,80,160,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(170deg, #cce8f8 0%, #e8d8f8 50%, #fde8dc 100%);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Floating clouds background */
+  .bg-clouds {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.55);
+    border-radius: 50px;
+    filter: blur(2px);
+    animation: floatCloud linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,255,255,0.55);
+    border-radius: 50%;
+  }
+  .c1 { width:180px;height:55px;top:8%;animation-duration:28s;animation-delay:-5s; }
+  .c1::before { width:80px;height:70px;top:-35px;left:20px; }
+  .c1::after { width:60px;height:55px;top:-25px;left:80px; }
+  .c2 { width:140px;height:44px;top:22%;animation-duration:34s;animation-delay:-12s; }
+  .c2::before { width:60px;height:55px;top:-28px;left:15px; }
+  .c2::after { width:50px;height:44px;top:-18px;left:60px; }
+  .c3 { width:220px;height:66px;top:40%;animation-duration:40s;animation-delay:-8s; }
+  .c3::before { width:100px;height:80px;top:-40px;left:25px; }
+  .c3::after { width:70px;height:66px;top:-30px;left:110px; }
+  .c4 { width:110px;height:38px;top:65%;animation-duration:22s;animation-delay:-2s; }
+  .c4::before { width:50px;height:46px;top:-24px;left:10px; }
+  .c4::after { width:40px;height:38px;top:-15px;left:50px; }
+  .c5 { width:160px;height:50px;top:80%;animation-duration:31s;animation-delay:-18s; }
+  .c5::before { width:72px;height:62px;top:-32px;left:18px; }
+  .c5::after { width:55px;height:50px;top:-22px;left:72px; }
+
+  @keyframes floatCloud {
+    from { transform: translateX(-320px); }
+    to { transform: translateX(110vw); }
+  }
+
+  /* Plane animation */
+  .plane-fly {
+    position: fixed;
+    top: 60px;
+    left: -180px;
+    font-size: 3.5rem;
+    z-index: 1;
+    animation: flyPlane 14s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(100,120,220,0.18));
+  }
+  @keyframes flyPlane {
+    0% { left: -180px; top: 60px; opacity:0; }
+    8% { opacity: 1; }
+    50% { top: 40px; }
+    92% { opacity: 1; }
+    100% { left: 110vw; top: 70px; opacity:0; }
+  }
+
+  /* Layout */
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 50px 20px 30px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--sun);
+    border-radius: 50px;
+    padding: 6px 22px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #b07a00;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(255,200,60,0.25);
+    animation: popIn 0.7s cubic-bezier(.26,1.5,.55,1) both;
+  }
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: #4a5fc1;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    animation: popIn 0.8s 0.1s cubic-bezier(.26,1.5,.55,1) both;
+  }
+  .hero h1 span { color: #e07060; }
+  .hero p {
+    font-size: 1.15rem;
+    color: #6a70b0;
+    max-width: 560px;
+    margin: 0 auto 20px;
+    animation: popIn 0.8s 0.2s cubic-bezier(.26,1.5,.55,1) both;
+  }
+
+  @keyframes popIn {
+    from { opacity:0; transform: translateY(24px) scale(0.95); }
+    to { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  /* Runway intro card */
+  .intro-card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    padding: 26px 30px;
+    margin-bottom: 36px;
+    box-shadow: 0 6px 32px var(--shadow);
+    border: 1.5px solid rgba(180,200,255,0.35);
+    animation: popIn 0.9s 0.3s cubic-bezier(.26,1.5,.55,1) both;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-card::before {
+    content: '✈️';
+    position: absolute;
+    right: 20px; top: 16px;
+    font-size: 3rem;
+    opacity: 0.18;
+  }
+  .intro-card h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+  .intro-card p { font-size: 1rem; line-height: 1.7; color: #555580; }
+
+  /* Section cards */
+  .section-card {
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    padding: 32px 34px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 36px var(--shadow);
+    border: 1.5px solid rgba(200,210,255,0.4);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-icon {
+    width: 56px; height: 56px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 14px var(--shadow);
+  }
+  .icon-mean { background: var(--sun); }
+  .icon-median { background: var(--mint); }
+  .icon-mode { background: var(--rose); }
+  .icon-compare { background: var(--lavender); }
+  .icon-try { background: var(--peach); }
+  .icon-range { background: #d4f0ff; }
+
+  .section-card h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+  }
+  .mean-color { color: #d4900a; }
+  .median-color { color: #2aaa80; }
+  .mode-color { color: #e05080; }
+  .compare-color { color: #7050c0; }
+  .try-color { color: #d06030; }
+  .range-color { color: #1a80c0; }
+
+  .section-card p { font-size: 1rem; line-height: 1.75; color: #556070; margin-bottom: 14px; }
+  .section-card p strong { color: var(--text); }
+
+  .formula-box {
+    background: rgba(255,255,255,0.9);
+    border-radius: 16px;
+    padding: 16px 22px;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: #333360;
+    border-left: 5px solid;
+    margin: 14px 0;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .formula-mean { border-color: #f5c843; }
+  .formula-median { border-color: #3dbf99; }
+  .formula-mode { border-color: #f07090; }
+  .formula-range { border-color: #5ab0e8; }
+
+  /* Data viz strip */
+  .data-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+    align-items: center;
+  }
+  .data-pill {
+    padding: 7px 14px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .data-pill:hover { transform: scale(1.12) rotate(-3deg); box-shadow: 0 4px 16px var(--shadow); }
+  .pill-normal { background: var(--sky); color: #3a60a0; }
+  .pill-mean { background: var(--sun); color: #a06000; box-shadow: 0 2px 8px rgba(220,160,0,0.25); }
+  .pill-median { background: var(--mint); color: #1a8060; box-shadow: 0 2px 8px rgba(40,180,120,0.2); }
+  .pill-mode { background: var(--rose); color: #b0204a; box-shadow: 0 2px 8px rgba(220,60,100,0.2); }
+  .pill-outlier { background: #fde8dc; color: #c04020; border: 2px dashed #f09060; }
+  .pill-range { background: #d4f0ff; color: #1a70b0; box-shadow: 0 2px 8px rgba(30,120,200,0.18); }
+
+  .label-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-mean { background: var(--sun); color: #a06000; }
+  .tag-median { background: var(--mint); color: #1a8060; }
+  .tag-mode { background: var(--rose); color: #b0204a; }
+  .tag-outlier { background: #fde8dc; color: #c04020; }
+
+  /* When to use table */
+  .when-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    margin-top: 16px;
+  }
+  .when-table th {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #8890c0;
+    padding: 0 16px 6px;
+    text-align: left;
+  }
+  .when-table td {
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .when-table td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; }
+  .when-table td:last-child { border-radius: 0 14px 14px 0; }
+  .when-table tr:nth-child(1) td { border-left: 5px solid #f5c843; }
+  .when-table tr:nth-child(2) td { border-left: 5px solid #3dbf99; }
+  .when-table tr:nth-child(3) td { border-left: 5px solid #f07090; }
+  .when-table tr:nth-child(4) td { border-left: 5px solid #5ab0e8; }
+
+  /* Interactive Playground */
+  .playground {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+  .playground h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.15rem;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+  .input-area {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .input-area input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    border: 2px solid #d0d8f0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--cloud);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-area input:focus { border-color: var(--accent1); }
+  .btn {
+    padding: 12px 26px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 20px var(--shadow); }
+  .btn:active { transform: translateY(0); }
+  .btn-add { background: var(--accent1); color: white; }
+  .btn-calc { background: var(--accent2); color: white; }
+  .btn-clear { background: #e0d8f8; color: var(--text); }
+
+  .numbers-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    min-height: 48px;
+    background: var(--sky);
+    border-radius: 16px;
+    padding: 10px 14px;
+    align-items: center;
+  }
+  .num-chip {
+    padding: 6px 16px;
+    border-radius: 50px;
+    background: white;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--accent1);
+    box-shadow: 0 2px 8px var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    animation: chipPop 0.3s cubic-bezier(.26,1.5,.55,1) both;
+  }
+  .num-chip:hover { background: var(--rose); color: #c03060; transform: scale(0.9); }
+  @keyframes chipPop {
+    from { opacity:0; transform: scale(0.5) rotate(-8deg); }
+    to { opacity:1; transform: scale(1) rotate(0deg); }
+  }
+
+  .result-box {
+    display: none;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 14px;
+    animation: popIn 0.5s cubic-bezier(.26,1.5,.55,1) both;
+  }
+  .result-box.show { display: block; }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+  }
+  .result-item {
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .result-item:nth-child(1) { background: rgba(245,200,67,0.25); }
+  .result-item:nth-child(2) { background: rgba(61,191,153,0.22); }
+  .result-item:nth-child(3) { background: rgba(240,112,144,0.2); }
+  .result-item:nth-child(4) { background: rgba(90,176,232,0.18); }
+  .result-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 1.2px; color: #8890c0; margin-bottom: 6px; }
+  .result-value { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; }
+  .rv-mean { color: #d4900a; }
+  .rv-median { color: #2aaa80; }
+  .rv-mode { color: #e05080; }
+  .rv-range { color: #1a80c0; }
+  .result-note { font-size: 0.82rem; color: #8090a0; margin-top: 4px; line-height: 1.3; }
+  .best-measure {
+    background: var(--lavender);
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 700;
+    color: #5030a0;
+    font-size: 0.95rem;
+  }
+  .best-measure span { font-family: 'Pacifico', cursive; font-size: 1.1rem; }
+
+  /* Scenario cards */
+  .scenarios { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 580px) { .scenarios { grid-template-columns: 1fr; } }
+  .scenario {
+    background: rgba(255,255,255,0.82);
+    border-radius: 18px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .scenario:hover { transform: translateY(-4px); box-shadow: 0 10px 30px var(--shadow); }
+  .scenario.selected { border-color: var(--accent1); }
+  .scenario-emoji { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+  .scenario h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 5px; color: var(--text); }
+  .scenario p { font-size: 0.85rem; color: #777; line-height: 1.5; }
+  .scenario-answer {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.87rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .scenario.selected .scenario-answer { display: block; }
+
+  /* Bar chart viz */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 120px;
+    padding: 10px 0 0;
+    margin: 16px 0;
+  }
+  .bar-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .bar {
+    width: 100%;
+    border-radius: 10px 10px 4px 4px;
+    transition: height 0.7s cubic-bezier(.26,1.5,.55,1);
+    position: relative;
+    cursor: default;
+    min-width: 20px;
+  }
+  .bar-label { font-size: 0.7rem; font-weight: 700; margin-top: 4px; color: #8090a0; }
+  .bar-val { font-size: 0.72rem; font-weight: 800; color: white; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); }
+
+  /* Tooltip */
+  .tip {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--lavender);
+    color: #7050c0;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-align: center;
+    line-height: 18px;
+    cursor: pointer;
+    margin-left: 6px;
+    position: relative;
+    vertical-align: middle;
+  }
+  .tip:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3a3560;
+    color: white;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    width: 200px;
+    text-align: center;
+    z-index: 10;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    line-height: 1.4;
+  }
+
+  /* Progress nav */
+  .progress-nav {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+  }
+  @media (max-width: 680px) { .progress-nav { display: none; } }
+  .nav-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(150,160,220,0.35);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid rgba(150,160,220,0.5);
+  }
+  .nav-dot.active { background: var(--accent1); transform: scale(1.35); border-color: var(--accent1); }
+  .nav-dot:hover { background: var(--accent2); border-color: var(--accent2); }
+
+  /* Quiz section */
+  .quiz-card {
+    background: var(--lavender);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-top: 20px;
+  }
+  .quiz-card h3 { font-family: 'Pacifico', cursive; color: #5030a0; margin-bottom: 14px; font-size: 1.1rem; }
+  .quiz-q { font-weight: 700; font-size: 1rem; color: #3a3560; margin-bottom: 12px; }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .quiz-opt {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 2px solid #c0b0f0;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #5030a0;
+  }
+  .quiz-opt:hover { background: #c0b0f0; color: white; transform: scale(1.04); }
+  .quiz-opt.correct { background: var(--mint); border-color: #3dbf99; color: #1a6050; }
+  .quiz-opt.wrong { background: var(--rose); border-color: #f07090; color: #8a1040; }
+  .quiz-feedback {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 28px;
+    transition: all 0.3s;
+  }
+  .quiz-next { margin-top: 14px; display: none; }
+  .quiz-score { font-family: 'Space Mono', monospace; font-size: 1.2rem; color: #5030a0; font-weight: 700; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #8890b0;
+    font-size: 0.88rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Divider */
+  .divider {
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 10px 0 24px;
+    opacity: 0.6;
+    letter-spacing: 8px;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    background: linear-gradient(120deg, var(--mint), var(--sky));
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin: 14px 0;
+    font-weight: 700;
+    color: #1a5050;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    border-left: 5px solid #3dbf99;
+  }
+
+  .step-list {
+    list-style: none;
+    margin: 14px 0;
+  }
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.97rem;
+    color: #556070;
+    line-height: 1.6;
+  }
+  .step-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent1);
+    color: white;
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Animated numbers counter */
+  .counter-animate {
+    display: inline-block;
+    animation: countBounce 0.5s cubic-bezier(.26,1.5,.55,1) both;
+  }
+  @keyframes countBounce {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .section-card { padding: 22px 18px; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background clouds -->
+<div class="bg-clouds">
+  <div class="cloud c1" style="left:-220px"></div>
+  <div class="cloud c2" style="left:-180px;animation-delay:-18s"></div>
+  <div class="cloud c3" style="left:-280px;animation-delay:-28s"></div>
+  <div class="cloud c4" style="left:-150px;animation-delay:-7s"></div>
+  <div class="cloud c5" style="left:-200px;animation-delay:-14s"></div>
+</div>
+
+<!-- Flying plane -->
+<div class="plane-fly">✈️</div>
+
+<!-- Navigation dots -->
+<div class="progress-nav" id="navDots">
+  <div class="nav-dot active" data-target="s0" title="Intro"></div>
+  <div class="nav-dot" data-target="s1" title="Mean"></div>
+  <div class="nav-dot" data-target="s2" title="Median"></div>
+  <div class="nav-dot" data-target="s3" title="Mode"></div>
+  <div class="nav-dot" data-target="s3b" title="Range"></div>
+  <div class="nav-dot" data-target="s4" title="When to Use"></div>
+  <div class="nav-dot" data-target="s5" title="Try It!"></div>
+  <div class="nav-dot" data-target="s6" title="Quiz"></div>
+</div>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero" id="s0">
+    <div class="hero-badge">✈️ YEAR 8 MATHS · DATA ANALYSIS</div>
+    <h1>Sky High <span>Stats!</span></h1>
+    <p>Master <strong>Mean, Median, Mode & Range</strong> — the key measures of descriptive statistics — with an aviation twist! 🛫</p>
+  </div>
+
+  <!-- Intro card -->
+  <div class="intro-card">
+    <h2>🛬 Pre-Flight Briefing</h2>
+    <p>Imagine you're an air traffic controller tracking the <strong>landing speeds</strong> of different aircraft. You want one number that best describes "the typical speed." That's exactly what <strong>measures of central tendency</strong> do — they summarise a whole bunch of data into one representative value. Buckle up as we explore three of them!</p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- MEAN -->
+  <div class="section-card" id="s1">
+    <div class="card-icon icon-mean">☀️</div>
+    <h2 class="mean-color">Mean — The Average</h2>
+    <p>The <strong>mean</strong> (also called the <em>average</em>) is the most well-known measure. You <strong>add up all the values</strong> and <strong>divide by how many</strong> there are. Simple as taking off on a clear day!</p>
+
+    <div class="formula-box formula-mean">
+      Mean = (Sum of all values) ÷ (Number of values)
+    </div>
+
+    <p>✈️ <strong>Aviation Example:</strong> Five pilots recorded their flight hours this month: <strong>120, 95, 130, 110, 100</strong>. What is the mean?</p>
+
+    <div class="data-row">
+      <span class="data-pill pill-normal">120</span>
+      <span class="data-pill pill-normal">95</span>
+      <span class="data-pill pill-normal">130</span>
+      <span class="data-pill pill-normal">110</span>
+      <span class="data-pill pill-normal">100</span>
+      <span style="color:#8090a0; font-weight:800; font-size:1.2rem;">→</span>
+      <span class="data-pill pill-mean">Mean = 111 hrs <span class="label-tag tag-mean">MEAN</span></span>
+    </div>
+
+    <div class="highlight-box">
+      120 + 95 + 130 + 110 + 100 = <strong>555</strong><br>
+      555 ÷ 5 = <strong>111 flight hours</strong> ✅
+    </div>
+
+    <p>🚨 <strong>Watch out for outliers!</strong> If one pilot flew <strong>900 hours</strong> (the rest still around 100), the mean jumps to 246 — that doesn't represent "typical" anymore. The mean is sensitive to extreme values!</p>
+
+    <!-- Bar chart of flight hours -->
+    <div style="font-weight:800;font-size:0.85rem;color:#8090a0;margin-top:12px;letter-spacing:1px;">FLIGHT HOURS VISUALISED</div>
+    <div class="bar-chart" id="meanChart">
+      <div class="bar-wrap"><div class="bar" style="height:88px;background:linear-gradient(180deg,#ffe07a,#f5c843);"><span class="bar-val">120</span></div><div class="bar-label">P1</div></div>
+      <div class="bar-wrap"><div class="bar" style="height:70px;background:linear-gradient(180deg,#ffe07a,#f5c843);"><span class="bar-val">95</span></div><div class="bar-label">P2</div></div>
+      <div class="bar-wrap"><div class="bar" style="height:95px;background:linear-gradient(180deg,#ffe07a,#f5c843);"><span class="bar-val">130</span></div><div class="bar-label">P3</div></div>
+      <div class="bar-wrap"><div class="bar" style="height:80px;background:linear-gradient(180deg,#ffe07a,#f5c843);"><span class="bar-val">110</span></div><div class="bar-label">P4</div></div>
+      <div class="bar-wrap"><div class="bar" style="height:74px;background:linear-gradient(180deg,#ffe07a,#f5c843);"><span class="bar-val">100</span></div><div class="bar-label">P5</div></div>
+      <div class="bar-wrap"><div class="bar" style="height:82px;background:linear-gradient(180deg,#f5a85a,#e88030);border:3px solid #d06010;"><span class="bar-val" style="color:#fff;font-size:0.65rem;">111</span></div><div class="bar-label" style="color:#d06010;font-weight:900;">MEAN</div></div>
+    </div>
+
+    <p style="margin-top:10px;">🟡 <strong>Best used when:</strong> Data is fairly evenly spread with no extreme outliers.</p>
+  </div>
+
+  <!-- MEDIAN -->
+  <div class="section-card" id="s2">
+    <div class="card-icon icon-median">🌿</div>
+    <h2 class="median-color">Median — The Middle Value</h2>
+    <p>The <strong>median</strong> is the <em>middle value</em> when you line up all your data from smallest to largest. It's like finding the aircraft in the very middle of the runway queue!</p>
+
+    <div class="formula-box formula-median">
+      Step 1: Sort all values in order (low → high)
+      Step 2: Find the middle value
+      → If odd count: it's the exact middle
+      → If even count: average the two middle values
+    </div>
+
+    <p>✈️ <strong>Aviation Example:</strong> These are the number of passengers on 7 flights: <strong>85, 210, 92, 178, 45, 133, 99</strong>.</p>
+
+    <ul class="step-list">
+      <li><div class="step-num">1</div><div><strong>Sort them:</strong> 45, 85, 92, 99, 133, 178, 210</div></li>
+      <li><div class="step-num">2</div><div><strong>Find the middle</strong> (7 values → 4th value): <strong>99 passengers</strong> ✅</div></li>
+    </ul>
+
+    <div class="data-row">
+      <span class="data-pill pill-normal">45</span>
+      <span class="data-pill pill-normal">85</span>
+      <span class="data-pill pill-normal">92</span>
+      <span class="data-pill pill-median">99 <span class="label-tag tag-median">MEDIAN</span></span>
+      <span class="data-pill pill-normal">133</span>
+      <span class="data-pill pill-normal">178</span>
+      <span class="data-pill pill-normal">210</span>
+    </div>
+
+    <p>🌿 <strong>Even number of values?</strong> If there are 8 flights instead of 7, you'd average the 4th and 5th values.</p>
+
+    <div class="highlight-box">
+      The median is <strong>not affected by outliers</strong>! Even if one flight carried 5,000 passengers, the median would barely change. This makes it the hero for <strong>skewed data</strong>! 🦸
+    </div>
+
+    <p>🟢 <strong>Best used when:</strong> Data is skewed (lopsided) or has outliers.</p>
+  </div>
+
+  <!-- MODE -->
+  <div class="section-card" id="s3">
+    <div class="card-icon icon-mode">🌸</div>
+    <h2 class="mode-color">Mode — The Most Popular</h2>
+    <p>The <strong>mode</strong> is simply the value that appears <em>most often</em> in your dataset. It's the most popular airport destination — the one everyone keeps flying to!</p>
+
+    <div class="formula-box formula-mode">
+      Mode = the value(s) that appear most frequently
+      → A dataset can have: no mode, one mode, or many modes
+    </div>
+
+    <p>✈️ <strong>Aviation Example:</strong> A pilot logs the wind speed (knots) each day for 10 days: <strong>12, 15, 12, 18, 12, 20, 15, 12, 9, 15</strong></p>
+
+    <div class="data-row">
+      <span class="data-pill pill-mode">12 🔁<span class="label-tag tag-mode">×4</span></span>
+      <span class="data-pill pill-normal">15 ×3</span>
+      <span class="data-pill pill-normal">18 ×1</span>
+      <span class="data-pill pill-normal">20 ×1</span>
+      <span class="data-pill pill-normal">9 ×1</span>
+    </div>
+
+    <p>→ The <strong>mode is 12 knots</strong> — it appeared 4 times! (15 appears 3 times, so it's not the mode here.)</p>
+
+    <div class="highlight-box">
+      📊 <strong>Bimodal & Multimodal!</strong> Sometimes there are TWO modes (bimodal) or even more. For example, if 5 flights carry 180 passengers AND 5 flights carry 220 passengers, your data has two modes — it's bimodal!
+    </div>
+
+    <p>🌸 <strong>Best used when:</strong> You want to know the most common value, especially for <strong>categories</strong> (e.g., most popular aircraft type) or when data repeats a lot.</p>
+  </div>
+
+  <!-- RANGE -->
+  <div class="section-card" id="s3b">
+    <div class="card-icon icon-range">📏</div>
+    <h2 class="range-color">Range — The Spread</h2>
+    <p>The <strong>range</strong> is a measure of <em>spread</em> (also called variability), not of centre — but it's just as important! It tells you <strong>how far apart</strong> your highest and lowest values are. Think of it as the altitude difference between a plane's cruising height and the runway.</p>
+
+    <div class="formula-box formula-range">
+      Range = Highest Value (HV) − Lowest Value (LV)
+    </div>
+
+    <p>✈️ <strong>Aviation Example:</strong> An airline records passengers on 6 flights: <strong>88, 142, 67, 195, 110, 73</strong>. What is the range?</p>
+
+    <ul class="step-list">
+      <li><div class="step-num">1</div><div><strong>Highest Value (HV):</strong> 195 passengers</div></li>
+      <li><div class="step-num">2</div><div><strong>Lowest Value (LV):</strong> 67 passengers</div></li>
+      <li><div class="step-num">3</div><div><strong>Range</strong> = 195 − 67 = <strong>128 passengers</strong> ✅</div></li>
+    </ul>
+
+    <div class="data-row">
+      <span class="data-pill pill-normal">67</span>
+      <span class="data-pill pill-normal">73</span>
+      <span class="data-pill pill-normal">88</span>
+      <span class="data-pill pill-normal">110</span>
+      <span class="data-pill pill-normal">142</span>
+      <span class="data-pill pill-normal">195</span>
+      <span style="color:#8090a0; font-weight:800; font-size:1.2rem;">→</span>
+      <span class="data-pill pill-range">Range = 128 <span class="label-tag tag-range">SPREAD</span></span>
+    </div>
+
+    <!-- Animated range runway visual -->
+    <div style="margin:20px 0 10px;">
+      <div style="font-weight:800;font-size:0.85rem;color:#8090a0;letter-spacing:1px;margin-bottom:10px;">RANGE VISUALISED — THE GAP BETWEEN LOWEST &amp; HIGHEST ✈️</div>
+      <div style="position:relative;height:60px;background:linear-gradient(90deg,#d4f0ff,#aad8f8);border-radius:50px;overflow:hidden;box-shadow:0 3px 14px rgba(30,120,200,0.15);">
+        <div style="position:absolute;left:6%;top:50%;transform:translateY(-50%);font-size:1.4rem;">🛬</div>
+        <div style="position:absolute;left:6%;bottom:7px;font-size:0.72rem;font-weight:900;color:#1a60a0;">LV: 67</div>
+        <div style="position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:1.4rem;">🛫</div>
+        <div style="position:absolute;right:6%;bottom:7px;font-size:0.72rem;font-weight:900;color:#1a60a0;text-align:right;">HV: 195</div>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Space Mono',monospace;font-weight:700;font-size:1rem;color:#1a5080;background:rgba(255,255,255,0.75);padding:5px 20px;border-radius:30px;white-space:nowrap;">Range = 128 ←→</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="background:linear-gradient(120deg,#d4f0ff,#e8f4ff);border-left-color:#5ab0e8;color:#1a4060;">
+      📊 <strong>Example comparison:</strong> Imagine two groups of pilots log their flight hours —<br>
+      • <strong>Group A Range</strong> = 95 − 30 = <strong>65 hours</strong> (very spread out — one pilot barely flew, another flew heaps!)<br>
+      • <strong>Group B Range</strong> = 72 − 55 = <strong>17 hours</strong> (tight and consistent — everyone flew similar hours)<br>
+      A <strong>larger range</strong> means data is more spread out. A <strong>smaller range</strong> means data clusters closer together.
+    </div>
+
+    <p>⚠️ <strong>Limitation of Range:</strong> Like the mean, range is heavily affected by outliers. If one pilot logs 200 hours while everyone else logs 60–80, the range skyrockets — even though most values are tightly grouped. That's why range alone doesn't tell the full story!</p>
+
+    <!-- Interactive range slider demo -->
+    <div style="background:rgba(212,240,255,0.45);border-radius:18px;padding:18px 20px;margin-top:18px;">
+      <p style="font-weight:800;color:#1a70b0;margin-bottom:8px;">🎮 Range Experiment — Watch an outlier change everything!</p>
+      <p style="font-size:0.9rem;color:#556070;margin-bottom:12px;">Base dataset: 45, 52, 48, 55, 50. Drag the slider to change the last value and watch the range react!</p>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <input type="range" id="rangeSlider" min="45" max="150" value="49" style="flex:1;min-width:180px;accent-color:#5ab0e8;" oninput="updateRangeDemo(this.value)">
+        <span id="sliderVal" style="font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:700;color:#1a70b0;min-width:50px;">49</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.8);border-radius:12px;padding:12px 16px;flex:1;text-align:center;">
+          <div style="font-size:0.72rem;font-weight:800;color:#8090a0;letter-spacing:1px;">LOWEST</div>
+          <div id="rdLow" style="font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700;color:#1a70b0;">45</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.8);border-radius:12px;padding:12px 16px;flex:1;text-align:center;">
+          <div style="font-size:0.72rem;font-weight:800;color:#8090a0;letter-spacing:1px;">HIGHEST</div>
+          <div id="rdHigh" style="font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700;color:#1a70b0;">55</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#d4f0ff,#aad8f8);border-radius:12px;padding:12px 16px;flex:1;text-align:center;">
+          <div style="font-size:0.72rem;font-weight:800;color:#1a60a0;letter-spacing:1px;">RANGE</div>
+          <div id="rdRange" style="font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700;color:#1a5080;">10</div>
+        </div>
+      </div>
+      <div id="rdNote" style="margin-top:10px;font-size:0.87rem;font-weight:700;color:#1a5080;min-height:22px;padding:4px 0;transition:all 0.3s;"></div>
+    </div>
+
+    <p style="margin-top:14px;">📏 <strong>Best used when:</strong> You want a quick summary of how spread out data is. Always pair it with a measure of centre (mean or median) for a complete picture.</p>
+  </div>
+
+  <!-- WHEN TO USE -->
+  <div class="section-card" id="s4">
+    <div class="card-icon icon-compare">🗂️</div>
+    <h2 class="compare-color">When to Use Which? 🤔</h2>
+    <p>This is the key question in your assignment! Knowing the right measure to use makes the difference between a good analysis and a great one.</p>
+
+    <table class="when-table">
+      <thead>
+        <tr>
+          <th>MEASURE</th>
+          <th>USE WHEN...</th>
+          <th>AVOID WHEN...</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>☀️ Mean</td>
+          <td>Data is symmetric (bell-shaped), no big outliers. All values are important. E.g., daily temperatures at an airport — all similar, evenly spread</td>
+          <td>Data is skewed or has outliers — outliers pull the mean toward them and distort the picture</td>
+        </tr>
+        <tr>
+          <td>🌿 Median</td>
+          <td>Data is skewed (lopsided) OR has outliers. E.g., flight delay times where most flights are 5–15 min late but one is delayed 6 hours</td>
+          <td>You need to use all values equally — the median ignores the actual values and only cares about position</td>
+        </tr>
+        <tr>
+          <td>🌸 Mode</td>
+          <td>You want the most common value, especially for categories (e.g., most popular airline) or when data is multimodal</td>
+          <td>Every value is unique (no repeats) — you'd have no mode. Or data has many modes making it unhelpful</td>
+        </tr>
+        <tr>
+          <td>📏 Range</td>
+          <td>You want to describe the <em>spread</em> of data. Always useful alongside mean or median — e.g., student range (68) vs teacher range (36) shows students are far more spread out</td>
+          <td>You need a single "typical" value — range only describes spread, not centre. Also unreliable when outliers are present</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:18px;">🛩️ <strong>Key insight for your assignment:</strong> When your data is <em>symmetric and consistent</em>, use the <strong>mean</strong>. When it's <em>skewed or has an outlier</em>, the <strong>median</strong> is more reliable. Always check the shape of your data first — a histogram or dot plot will tell you!</p>
+
+    <!-- Scenario explorer -->
+    <div style="margin-top:20px;">
+      <p><strong>Click a scenario to see the best measure! ✈️</strong></p>
+      <div class="scenarios">
+        <div class="scenario" onclick="selectScenario(this)">
+          <span class="scenario-emoji">🏢</span>
+          <h4>Airline Salaries</h4>
+          <p>Most staff earn $60k–$80k, but the CEO earns $2 million.</p>
+          <div class="scenario-answer" style="background:var(--mint);color:#1a6050;">
+            🌿 <strong>MEDIAN</strong> — The CEO's salary is a massive outlier that would skew the mean way up, making it unrepresentative of typical pay.
+          </div>
+        </div>
+        <div class="scenario" onclick="selectScenario(this)">
+          <span class="scenario-emoji">🌡️</span>
+          <h4>Daily Temperatures at Airport</h4>
+          <p>Readings of 22, 24, 23, 25, 22, 24, 23°C over a week.</p>
+          <div class="scenario-answer" style="background:var(--sun);color:#a06000;">
+            ☀️ <strong>MEAN</strong> — Data is evenly spread with no outliers. All values matter equally here.
+          </div>
+        </div>
+        <div class="scenario" onclick="selectScenario(this)">
+          <span class="scenario-emoji">🛫</span>
+          <h4>Most Booked Destination</h4>
+          <p>You want to know which city most passengers fly to.</p>
+          <div class="scenario-answer" style="background:var(--rose);color:#b0204a;">
+            🌸 <strong>MODE</strong> — Cities are categories, not numbers. The mode tells you the most popular choice!
+          </div>
+        </div>
+        <div class="scenario" onclick="selectScenario(this)">
+          <span class="scenario-emoji">⏱️</span>
+          <h4>Flight Delay Times</h4>
+          <p>Most flights 5–20 min late, but a few delayed 4+ hours due to storms.</p>
+          <div class="scenario-answer" style="background:var(--mint);color:#1a6050;">
+            🌿 <strong>MEDIAN</strong> — The massive delays are outliers. Median gives a better picture of the typical delay.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CALCULATOR -->
+  <div class="section-card" id="s5">
+    <div class="card-icon icon-try">🧪</div>
+    <h2 class="try-color">Try It Yourself! ✈️</h2>
+    <p>Enter your own numbers — any data you collect for your assignment — and instantly calculate mean, median, mode and range. <strong>Click a number chip to remove it.</strong></p>
+
+    <div class="playground">
+      <h3>🛬 Flight Data Calculator</h3>
+      <div class="input-area">
+        <input type="number" id="numInput" placeholder="Enter a number..." onkeydown="if(event.key==='Enter') addNum()">
+        <button class="btn btn-add" onclick="addNum()">+ Add</button>
+        <button class="btn btn-calc" onclick="calculate()">Calculate ✈️</button>
+        <button class="btn btn-clear" onclick="clearAll()">Clear ✕</button>
+      </div>
+      <div class="numbers-display" id="numsDisplay">
+        <span style="color:#aabbd0;font-size:0.9rem;">Numbers appear here... ✈️</span>
+      </div>
+      <div class="result-box" id="resultBox">
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-label">☀️ MEAN</div>
+            <div class="result-value rv-mean" id="resMean">—</div>
+            <div class="result-note" id="noteMean"></div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">🌿 MEDIAN</div>
+            <div class="result-value rv-median" id="resMedian">—</div>
+            <div class="result-note" id="noteMedian"></div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">🌸 MODE</div>
+            <div class="result-value rv-mode" id="resMode">—</div>
+            <div class="result-note" id="noteMode"></div>
+          </div>
+          <div class="result-item">
+            <div class="result-label">📏 RANGE</div>
+            <div class="result-value rv-range" id="resRange">—</div>
+            <div class="result-note" id="noteRange"></div>
+          </div>
+        </div>
+        <div class="best-measure" id="bestMeasure"></div>
+      </div>
+
+      <!-- Preset datasets -->
+      <div style="margin-top:18px;">
+        <p style="font-size:0.85rem;font-weight:800;color:#8090a0;letter-spacing:1px;margin-bottom:10px;">⚡ LOAD A PRESET DATASET:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn" style="background:var(--sky);color:#3a60a0;padding:8px 18px;font-size:0.85rem;" onclick="loadPreset([62,75,68,71,80,65,73,78,69,72])">✈️ Pilot Flight Hours (balanced)</button>
+          <button class="btn" style="background:var(--mint);color:#1a6050;padding:8px 18px;font-size:0.85rem;" onclick="loadPreset([55,58,60,57,56,59,58,200,57,60])">🚨 With an Outlier!</button>
+          <button class="btn" style="background:var(--peach);color:#a03020;padding:8px 18px;font-size:0.85rem;" onclick="loadPreset([180,220,180,195,220,210,180,205])">🛫 Passengers per Flight</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section-card" id="s6">
+    <div class="card-icon icon-compare">🧠</div>
+    <h2 class="compare-color">Quick Quiz! 🛫</h2>
+    <p>Test your knowledge before your assignment. Which measure of central tendency should you use?</p>
+
+    <div class="quiz-card">
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-next">
+        <button class="btn btn-add" onclick="nextQ()">Next Question →</button>
+        <span class="quiz-score" id="scoreDisplay" style="margin-left:14px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="section-card" id="s7" style="background:linear-gradient(135deg,rgba(200,240,224,0.7),rgba(215,210,255,0.7));">
+    <h2 style="font-family:'Pacifico',cursive;font-size:1.6rem;color:#4a3090;margin-bottom:12px;">🛬 Safe Landing — Summary!</h2>
+    <div class="data-row" style="justify-content:center;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.7);border-radius:16px;padding:14px 20px;width:100%;">
+        <span style="font-size:1.8rem;">☀️</span>
+        <div><strong style="color:#d4900a;">MEAN</strong> — Add all, divide by count. Best for symmetric data with no outliers.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.7);border-radius:16px;padding:14px 20px;width:100%;">
+        <span style="font-size:1.8rem;">🌿</span>
+        <div><strong style="color:#2aaa80;">MEDIAN</strong> — The middle value when sorted. Best for skewed data or when outliers exist.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.7);border-radius:16px;padding:14px 20px;width:100%;">
+        <span style="font-size:1.8rem;">🌸</span>
+        <div><strong style="color:#e05080;">MODE</strong> — Most frequent value. Best for categories or when you want the most common value.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.7);border-radius:16px;padding:14px 20px;width:100%;">
+        <span style="font-size:1.8rem;">📏</span>
+        <div><strong style="color:#1a80c0;">RANGE</strong> — Highest minus lowest. Measures spread. Always report alongside mean or median for a complete picture.</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:18px;font-size:1rem;color:#6a60a0;font-weight:700;">Good luck on your assignment, future aviator! 🚀✈️</p>
+  </div>
+
+</div>
+
+<footer>Made with ❤️ for a Grade 8 future aviator · Sky High Stats ✈️</footer>
+
+<script>
+// ==================== SCROLL ANIMATIONS ====================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Update nav dot
+      const id = e.target.id;
+      document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+      const dot = document.querySelector(`.nav-dot[data-target="${id}"]`);
+      if (dot) dot.classList.add('active');
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.section-card').forEach(c => observer.observe(c));
+
+// Nav dots click
+document.querySelectorAll('.nav-dot').forEach(dot => {
+  dot.addEventListener('click', () => {
+    const target = document.getElementById(dot.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+// ==================== CALCULATOR ====================
+let numbers = [];
+
+function addNum() {
+  const input = document.getElementById('numInput');
+  const val = parseFloat(input.value);
+  if (isNaN(val)) return;
+  numbers.push(val);
+  renderNums();
+  input.value = '';
+  input.focus();
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+function renderNums() {
+  const display = document.getElementById('numsDisplay');
+  if (numbers.length === 0) {
+    display.innerHTML = '<span style="color:#aabbd0;font-size:0.9rem;">Numbers appear here... ✈️</span>';
+    return;
+  }
+  display.innerHTML = numbers.map((n, i) =>
+    `<span class="num-chip" onclick="removeNum(${i})" title="Click to remove">${n}</span>`
+  ).join('');
+}
+
+function removeNum(i) {
+  numbers.splice(i, 1);
+  renderNums();
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+function clearAll() {
+  numbers = [];
+  renderNums();
+  document.getElementById('resultBox').classList.remove('show');
+}
+
+function loadPreset(arr) {
+  numbers = [...arr];
+  renderNums();
+  document.getElementById('resultBox').classList.remove('show');
+  setTimeout(calculate, 200);
+}
+
+function calculate() {
+  if (numbers.length === 0) return;
+
+  const sorted = [...numbers].sort((a, b) => a - b);
+  const n = sorted.length;
+
+  // Mean
+  const mean = sorted.reduce((s, v) => s + v, 0) / n;
+  const meanRounded = Math.round(mean * 100) / 100;
+
+  // Median
+  let median;
+  if (n % 2 === 1) {
+    median = sorted[Math.floor(n / 2)];
+  } else {
+    median = (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+  }
+
+  // Mode
+  const freq = {};
+  sorted.forEach(v => freq[v] = (freq[v] || 0) + 1);
+  const maxFreq = Math.max(...Object.values(freq));
+  let mode;
+  if (maxFreq === 1) {
+    mode = 'None';
+  } else {
+    const modes = Object.keys(freq).filter(k => freq[k] === maxFreq).map(Number);
+    mode = modes.join(', ');
+  }
+
+  // Outlier detection (simple: > 1.5 IQR)
+  const q1 = sorted[Math.floor(n * 0.25)];
+  const q3 = sorted[Math.floor(n * 0.75)];
+  const iqr = q3 - q1;
+  const hasOutlier = sorted.some(v => v < q1 - 1.5 * iqr || v > q3 + 1.5 * iqr);
+
+  // Skewness (simple: compare mean vs median)
+  const skewDiff = Math.abs(mean - median);
+  const skewPct = n > 0 ? skewDiff / (mean || 1) : 0;
+  const isSkewed = skewPct > 0.05;
+
+  // Best measure logic
+  let best, bestNote;
+  if (hasOutlier || isSkewed) {
+    best = '🌿 MEDIAN';
+    bestNote = 'Your data appears skewed or has an outlier — Median is the most reliable measure!';
+  } else if (mode === 'None' || maxFreq <= 1) {
+    best = '☀️ MEAN';
+    bestNote = 'Data looks symmetric with no strong outliers — Mean works great here!';
+  } else {
+    best = '☀️ MEAN';
+    bestNote = 'Data looks fairly symmetric — Mean is a solid choice. Mode is useful if you need the most common value.';
+  }
+
+  // Render
+  document.getElementById('resMean').innerHTML = `<span class="counter-animate">${meanRounded}</span>`;
+  document.getElementById('resMedian').innerHTML = `<span class="counter-animate">${median}</span>`;
+  document.getElementById('resMode').innerHTML = `<span class="counter-animate" style="font-size:${mode.length > 6 ? '1.1rem' : '2rem'}">${mode}</span>`;
+  const rangeVal = sorted[n-1] - sorted[0];
+  document.getElementById('resRange').innerHTML = `<span class="counter-animate">${rangeVal}</span>`;
+  document.getElementById('noteMean').textContent = hasOutlier ? '⚠️ Outlier detected — may be misleading' : '✅ Reliable for this data';
+  document.getElementById('noteMedian').textContent = n % 2 === 0 ? `Average of positions ${n/2} & ${n/2+1}` : `Position ${Math.floor(n/2)+1} of ${n}`;
+  document.getElementById('noteMode').textContent = maxFreq === 1 ? 'All values unique' : `Appears ${maxFreq}× most`;
+  document.getElementById('noteRange').textContent = `HV(${sorted[n-1]}) − LV(${sorted[0]}) = ${rangeVal}`;
+  document.getElementById('bestMeasure').innerHTML = `✈️ Recommended: <span>${best}</span> — ${bestNote}`;
+  document.getElementById('resultBox').classList.add('show');
+}
+
+// ==================== RANGE SLIDER DEMO ====================
+function updateRangeDemo(val) {
+  val = parseInt(val);
+  document.getElementById('sliderVal').textContent = val;
+  const base = [45, 52, 48, 55, 50];
+  const all = [...base, val];
+  const low = Math.min(...all);
+  const high = Math.max(...all);
+  const range = high - low;
+  document.getElementById('rdLow').textContent = low;
+  document.getElementById('rdHigh').textContent = high;
+  document.getElementById('rdRange').textContent = range;
+  let note = '';
+  if (val > 80) {
+    note = '🚨 Outlier alert! One extreme value shoots the range way up — even though the other 5 values barely changed!';
+  } else if (val > 60) {
+    note = '⚠️ Getting spread out — the range is growing as this value moves away from the cluster.';
+  } else {
+    note = '✅ All values close together — small range means consistent, tightly grouped data.';
+  }
+  document.getElementById('rdNote').textContent = note;
+}
+
+
+function selectScenario(el) {
+  document.querySelectorAll('.scenario').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ==================== QUIZ ====================
+const questions = [
+  {
+    q: "✈️ An airline wants to know the most popular destination city among its passengers. Which measure should they use?",
+    opts: ["☀️ Mean", "🌿 Median", "🌸 Mode"],
+    ans: 2,
+    explain: "Mode! You're looking for the most frequently chosen category (destination city), not an average number."
+  },
+  {
+    q: "📊 A researcher collects data on how long 10 flights were delayed (in minutes): 5, 8, 6, 7, 9, 5, 6, 8, 180, 7. One flight was massively delayed by a storm. Which is the BEST measure of centre?",
+    opts: ["☀️ Mean", "🌿 Median", "🌸 Mode"],
+    ans: 1,
+    explain: "Median! The 180-minute delay is a huge outlier that drags the mean way up, making it unrepresentative. The median is not affected by extreme values."
+  },
+  {
+    q: "🌡️ A meteorologist records daily temperatures: 21, 22, 23, 22, 21, 24, 22°C. The data is evenly spread with no outliers. Best measure?",
+    opts: ["☀️ Mean", "🌿 Median", "🌸 Mode"],
+    ans: 0,
+    explain: "Mean! The data is symmetric and there are no outliers, so the mean accurately represents the typical temperature."
+  },
+  {
+    q: "🛫 You collect data on the number of passengers on 20 flights. The histogram is perfectly bell-shaped and the mean, median and mode all equal 165. Which measure is best?",
+    opts: ["☀️ Mean — suits the bell-shaped distribution", "🌿 Median — safest choice always", "🌸 Mode — because it equals the others"],
+    ans: 0,
+    explain: "Mean! When data is symmetric (bell-shaped) and all three measures agree, the mean is the standard best choice as it uses every value in the calculation."
+  },
+  {
+    q: "💰 A pilot earns $80,000. Their airline's CEO earns $3,000,000. Which measure gives the best idea of a 'typical' salary?",
+    opts: ["☀️ Mean", "🌿 Median", "🌸 Mode"],
+    ans: 1,
+    explain: "Median! The CEO's salary is a massive outlier. Using median gives a much fairer picture of what most people earn."
+  },
+  {
+    q: "📐 You have this dataset: 5, 5, 5, 100, 5, 5. What is the mode?",
+    opts: ["5", "100", "No mode"],
+    ans: 0,
+    explain: "Mode = 5! It appears 5 times, which is much more frequent than 100 (once). The mode is clearly 5."
+  },
+  {
+    q: "📏 Group A flight hours: 30, 55, 62, 68, 75, 95. Group B flight hours: 55, 60, 65, 68, 70, 72. Which group has a larger range, and what does that mean?",
+    opts: ["Group A (range = 65) — more spread out, possibly due to an outlier at the low end", "Group B (range = 17) — more spread out", "They have the same range"],
+    ans: 0,
+    explain: "Group A: range = 95 − 30 = 65. Group B: range = 72 − 55 = 17. Group A is far more spread out — their flight hours vary widely, while Group B is much more consistent."
+  }
+];
+
+let qIndex = 0, score = 0, answered = false;
+
+function loadQ() {
+  const q = questions[qIndex];
+  document.getElementById('quizQ').textContent = `Q${qIndex+1}: ${q.q}`;
+  const opts = document.getElementById('quizOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => answer(i, btn);
+    opts.appendChild(btn);
+  });
+  document.getElementById('quizFeedback').textContent = '';
+  document.querySelector('.quiz-next').style.display = 'none';
+  answered = false;
+  updateScore();
+}
+
+function answer(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIndex];
+  const allOpts = document.querySelectorAll('.quiz-opt');
+  allOpts[q.ans].classList.add('correct');
+  if (i !== q.ans) {
+    btn.classList.add('wrong');
+    document.getElementById('quizFeedback').innerHTML = `❌ Not quite! ${q.explain}`;
+    document.getElementById('quizFeedback').style.color = '#c04060';
+  } else {
+    score++;
+    document.getElementById('quizFeedback').innerHTML = `✅ Correct! ${q.explain}`;
+    document.getElementById('quizFeedback').style.color = '#1a8060';
+  }
+  document.querySelector('.quiz-next').style.display = 'flex';
+  document.querySelector('.quiz-next').style.alignItems = 'center';
+  updateScore();
+}
+
+function nextQ() {
+  qIndex++;
+  if (qIndex >= questions.length) {
+    // End
+    const pct = Math.round(score / questions.length * 100);
+    document.getElementById('quizQ').textContent = `🎉 Quiz Complete! You scored ${score}/${questions.length} (${pct}%)`;
+    document.getElementById('quizOpts').innerHTML = '';
+    document.getElementById('quizFeedback').innerHTML = pct >= 80
+      ? '🛫 Excellent! You\'re cleared for take-off on that assignment!'
+      : pct >= 60
+        ? '✈️ Good effort! Review the tricky parts above and you\'ll nail it.'
+        : '📚 Keep studying — re-read the sections above and try again!';
+    document.getElementById('quizFeedback').style.color = '#4a3090';
+    document.querySelector('.quiz-next').innerHTML = '<button class="btn btn-calc" onclick="restartQuiz()">Retry Quiz ↺</button>';
+  } else {
+    loadQ();
+  }
+}
+
+function restartQuiz() {
+  qIndex = 0; score = 0;
+  document.querySelector('.quiz-next').innerHTML = '<button class="btn btn-add" onclick="nextQ()">Next Question →</button><span class="quiz-score" id="scoreDisplay" style="margin-left:14px;"></span>';
+  loadQ();
+}
+
+function updateScore() {
+  const sd = document.getElementById('scoreDisplay');
+  if (sd) sd.textContent = `Score: ${score}/${qIndex}`;
+}
+
+loadQ();
+</script>
+</body>
+</html>
